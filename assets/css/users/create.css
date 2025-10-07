@@ -1,0 +1,246 @@
+/* =======================================================
+   🧱 Layout
+   ======================================================= */
+.wrapper {
+  padding: 28px;
+  display: flex;
+  justify-content: center;
+  background-color: #f9fafb;
+}
+
+.card {
+  width: 100%;
+  max-width: 760px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(17, 24, 39, 0.06);
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+}
+
+/* =======================================================
+   🧩 Header
+   ======================================================= */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  background-color: #f8fafc;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* =======================================================
+   🎨 Buttons
+   ======================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-back {
+  background: transparent;
+  color: #0f172a;
+}
+
+.btn-add {
+  background: linear-gradient(180deg, #10b981, #059669);
+  color: white;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+}
+
+.btn-add:hover {
+  background: linear-gradient(180deg, #34d399, #059669);
+}
+
+.btn-cancel {
+  background: #f9fafb;
+  color: #374151;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.btn-cancel:hover {
+  background: #e5e7eb;
+}
+
+/* =======================================================
+   📋 Body & Alerts
+   ======================================================= */
+.card-body {
+  padding: 20px;
+}
+
+.alert {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.alert.success {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid rgba(5, 150, 105, 0.08);
+}
+
+.alert.error {
+  background: #fff1f2;
+  color: #7f1d1d;
+  border: 1px solid rgba(239, 68, 68, 0.08);
+}
+
+/* =======================================================
+   🧾 Form Fields
+   ======================================================= */
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"],
+.field input[type="number"] {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  outline: none;
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.field input:focus {
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.04);
+  border-color: rgba(99, 102, 241, 0.22);
+}
+
+.hint {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 6px;
+}
+
+/* =======================================================
+   🎯 vue-multiselect custom
+   ======================================================= */
+.multiselect {
+  font-size: 14px;
+  --select-border: rgba(15, 23, 42, 0.08);
+  --select-focus: rgba(99, 102, 241, 0.25);
+  --tag-bg: #e0f2fe;
+  --tag-color: #0369a1;
+  --option-hover: #f1f5f9;
+}
+
+.multiselect__tags {
+  border: 1px solid var(--select-border);
+  border-radius: 8px;
+  padding: 8px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  background: white;
+}
+
+.multiselect__tags:focus-within {
+  border-color: var(--select-focus);
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.05);
+}
+
+.multiselect__tag {
+  background: var(--tag-bg);
+  color: var(--tag-color);
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin: 2px;
+  font-size: 12px;
+}
+
+.multiselect__option--highlight {
+  background: var(--option-hover);
+  color: #0f172a;
+}
+
+.multiselect__placeholder {
+  color: #9ca3af;
+}
+
+.multiselect__content {
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+/* =======================================================
+   ⚙️ Actions & Spinner
+   ======================================================= */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.spinner-sm {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =======================================================
+   📱 Responsive
+   ======================================================= */
+@media (max-width: 640px) {
+  .card {
+    padding: 12px;
+  }
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+  .btn-add {
+    width: 100%;
+    justify-content: center;
+  }
+}

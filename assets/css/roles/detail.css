@@ -1,0 +1,110 @@
+.wrapper {
+  padding: 28px;
+  display: flex;
+  justify-content: center;
+}
+.card {
+  width: 100%;
+  max-width: 900px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(17, 24, 39, 0.06);
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+.btn-add {
+  background: linear-gradient(180deg, #10b981, #059669);
+}
+.btn-edit {
+  background: linear-gradient(180deg, #f59e0b, #d97706);
+}
+.btn-delete {
+  background: linear-gradient(180deg, #ef4444, #dc2626);
+}
+
+.card-body {
+  padding: 18px 24px 28px;
+}
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+.detail-table th {
+  text-align: left;
+  width: 160px;
+  padding: 10px 8px;
+  color: #374151;
+  font-weight: 600;
+  vertical-align: top;
+}
+.detail-table td {
+  padding: 10px 8px;
+  color: #0f172a;
+  border-bottom: 1px dashed rgba(15, 23, 42, 0.04);
+}
+
+.action-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  justify-content: center;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid rgba(15, 23, 42, 0.12);
+  border-top-color: #0ea5a4;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty,
+.error {
+  padding: 22px;
+  color: #6b7280;
+  text-align: center;
+}

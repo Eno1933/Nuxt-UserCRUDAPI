@@ -1,0 +1,263 @@
+/* === WRAPPER & CARD === */
+.wrapper {
+  padding: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 1100px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(17, 24, 39, 0.06);
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+}
+
+/* === HEADER === */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* === SEARCH BAR === */
+.search {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  width: 260px;
+  outline: none;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.search:focus {
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.06);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* === BUTTONS === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-add {
+  background: linear-gradient(180deg, #10b981, #059669);
+  color: white;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.18);
+}
+
+.btn-edit {
+  background: linear-gradient(180deg, #f59e0b, #d97706);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.btn-save {
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.btn-cancel {
+  background: linear-gradient(180deg, #9ca3af, #6b7280);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-left: 6px;
+}
+
+.btn-delete {
+  background: linear-gradient(180deg, #ef4444, #dc2626);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-left: 8px;
+}
+
+/* === TABLE === */
+.table-wrap {
+  overflow-x: auto;
+  padding: 18px 24px 24px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table thead th,
+.table tbody td {
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.table thead th {
+  background: rgba(243, 244, 246, 0.5);
+  font-weight: 700;
+}
+
+.table thead th:first-child,
+.table tbody td:first-child {
+  width: 80px;
+  text-align: center;
+}
+
+.name-col {
+  width: auto;
+  max-width: 100%;
+}
+
+.actions-col {
+  width: 200px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* === LINKS === */
+.name-col .link {
+  color: #0ea5a4;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.name-col .link:hover {
+  text-decoration: underline;
+  color: #0284c7;
+}
+
+/* === EDIT INPUT === */
+.edit-input {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.edit-input:focus {
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* === STATES: LOADING / EMPTY / ERROR === */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  justify-content: center;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid rgba(15, 23, 42, 0.12);
+  border-top-color: #0ea5a4;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty,
+.error {
+  padding: 22px;
+  color: #6b7280;
+  text-align: center;
+  font-size: 15px;
+}
+
+.error {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 720px) {
+  .card-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .actions {
+    justify-content: space-between;
+  }
+
+  .btn-add {
+    width: 100%;
+    display: block;
+    text-align: center;
+  }
+
+  .table thead th,
+  .table tbody td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+
+  .actions-col {
+    width: 140px;
+  }
+
+  .btn-edit,
+  .btn-save,
+  .btn-cancel,
+  .btn-delete {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+}

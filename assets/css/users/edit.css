@@ -1,0 +1,222 @@
+/* =====================================================
+   🧭 Layout
+   ===================================================== */
+.wrapper {
+  padding: 28px;
+  display: flex;
+  justify-content: center;
+}
+.card {
+  width: 100%;
+  max-width: 900px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(17, 24, 39, 0.06);
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+}
+
+/* =====================================================
+   🧾 Header
+   ===================================================== */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =====================================================
+   🎨 Buttons
+   ===================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+.btn-add {
+  background: linear-gradient(180deg, #10b981, #059669);
+  color: white;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.18);
+}
+.btn-cancel {
+  background: transparent;
+  color: #374151;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+.btn-edit {
+  background: linear-gradient(180deg, #f59e0b, #d97706);
+  color: white;
+}
+.btn-delete {
+  background: linear-gradient(180deg, #ef4444, #dc2626);
+  color: white;
+}
+
+/* =====================================================
+   📄 Form
+   ===================================================== */
+.card-body {
+  padding: 18px 24px 28px;
+}
+.form {
+  display: grid;
+  gap: 12px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+}
+.label {
+  font-size: 13px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+.input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  outline: none;
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+.input:focus {
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.06);
+  border-color: rgba(99, 102, 241, 0.22);
+}
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+.hint {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 6px;
+}
+
+/* =====================================================
+   🧩 Multiselect Custom (vue-multiselect)
+   ===================================================== */
+.input-multiselect .multiselect {
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: none;
+}
+.input-multiselect .multiselect__tags {
+  padding: 6px 10px;
+  min-height: 42px;
+  border-radius: 8px;
+}
+.input-multiselect .multiselect__input {
+  padding: 6px 8px;
+}
+.input-multiselect .multiselect__option--highlight {
+  background: #10b981;
+  color: white;
+}
+.input-multiselect .multiselect__option--selected {
+  background: #059669;
+  color: white;
+}
+.input-multiselect .multiselect__single {
+  color: #111827;
+}
+.input-multiselect .multiselect__tag {
+  background: #10b981;
+  border-radius: 6px;
+  color: white;
+}
+
+/* =====================================================
+   💬 Alerts
+   ===================================================== */
+.alert {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-top: 14px;
+  font-weight: 600;
+}
+.alert.success {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid rgba(5, 150, 105, 0.08);
+}
+.alert.error {
+  background: #fff1f2;
+  color: #7f1d1d;
+  border: 1px solid rgba(239, 68, 68, 0.08);
+}
+
+/* =====================================================
+   ⏳ Loading
+   ===================================================== */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  justify-content: center;
+  color: #374151;
+}
+.spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid rgba(15, 23, 42, 0.12);
+  border-top-color: #0ea5a4;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================
+   📭 Empty / Error State
+   ===================================================== */
+.empty,
+.error {
+  padding: 22px;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* =====================================================
+   📱 Responsive
+   ===================================================== */
+@media (max-width: 720px) {
+  .card-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+  .btn-add {
+    width: 100%;
+    justify-content: center;
+  }
+}
