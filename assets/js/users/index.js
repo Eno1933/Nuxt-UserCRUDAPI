@@ -4,19 +4,21 @@ export default {
       users: [],
       loading: true,
       error: null,
-      q: ''
+      q: '',
     }
   },
 
   computed: {
     filteredUsers() {
+      // Jika tidak ada pencarian
       if (!this.q) return this.users
+
       const q = this.q.toLowerCase().trim()
       return this.users.filter(u =>
         (u.name || '').toLowerCase().includes(q) ||
         (u.email || '').toLowerCase().includes(q)
       )
-    }
+    },
   },
 
   async mounted() {
@@ -25,23 +27,26 @@ export default {
 
   methods: {
     onSearch() {
-      // bisa tambahkan debounce di sini jika mau
+      // Jika ingin debounce, tambahkan di sini
     },
 
     async fetchUsers() {
       this.loading = true
       this.error = null
+
       try {
+        // Gunakan $axios atau plugin $api (pastikan sudah dikonfigurasi di Nuxt)
         const res = await this.$api.get('/users')
-        // Sesuaikan dengan format baru: status = true/false
+
+        // Validasi struktur response
         if (res.data?.status === true && Array.isArray(res.data.data)) {
           this.users = res.data.data
         } else {
-          this.error = res.data?.message || 'Format data API tidak sesuai'
+          this.error = res.data?.message || 'Format data API tidak sesuai.'
           console.warn('Response tidak sesuai format:', res.data)
         }
       } catch (err) {
-        this.error = err.response?.data?.message || err.message || 'Gagal memuat data'
+        this.error = err.response?.data?.message || err.message || 'Gagal memuat data pengguna.'
         console.error('Error API:', err)
       } finally {
         this.loading = false
@@ -53,8 +58,9 @@ export default {
 
       try {
         const res = await this.$api.delete(`/users/${id}`)
-        // Sesuaikan dengan status true/false
+
         if (res.data?.status === true) {
+          // Hapus dari daftar tanpa reload
           this.users = this.users.filter(u => u.id !== id)
           alert(res.data?.message || 'User berhasil dihapus.')
         } else {
@@ -62,7 +68,8 @@ export default {
         }
       } catch (err) {
         alert('Gagal menghapus user: ' + (err.response?.data?.message || err.message))
+        console.error('Delete user error:', err)
       }
-    }
-  }
+    },
+  },
 }

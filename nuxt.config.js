@@ -15,21 +15,24 @@ export default {
       },
       { name: 'format-detection', content: 'telephone=no' }
     ],
-    link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }]
+    link: [
+      // ✅ Favicon
+      { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+      { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css' },
+      // ✅ Bootstrap CSS (manual file di static/bootstrap/css/)
+      { rel: 'stylesheet', href: '/bootstrap/css/bootstrap.min.css' }
+    ],
+    script: [
+      // ✅ Bootstrap JS (manual file di static/bootstrap/js/)
+      // `defer: true` agar dijalankan setelah DOM siap
+      { src: '/bootstrap/js/bootstrap.bundle.min.js', defer: true }
+    ]
   },
 
   // =====================================================
   // 🎨 Global CSS
   // =====================================================
   css: [
-    '@/assets/css/users/index.css',
-    '@/assets/css/users/create.css',
-    '@/assets/css/users/detail.css',
-    '@/assets/css/users/edit.css',
-    '@/assets/css/roles/index.css',
-    '@/assets/css/roles/create.css',
-    '@/assets/css/roles/detail.css',
-    '@/assets/css/roles/edit.css'
   ],
 
   // =====================================================
@@ -52,9 +55,9 @@ export default {
   // =====================================================
   // 🌐 Axios Configuration
   // =====================================================
-  // baseURL diatur langsung di plugin/api.js, jadi tidak perlu di sini
   axios: {
     credentials: false
+    // baseURL sudah diatur di plugin/api.js
   },
 
   // =====================================================
